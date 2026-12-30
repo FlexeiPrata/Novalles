@@ -1,4 +1,4 @@
-# Novalles 
+# Novalles
 
 *A library to simplify and speed up building RecyclerView adapters that work with payloads.*
 
@@ -6,6 +6,10 @@
 [![](https://jitpack.io/v/FlexeiPrata/Novalles.svg)](https://jitpack.io/#FlexeiPrata/Novalles)
 
 ****
+
+## In the era of AI: Why?
+
+Primarly because it allows you to build a strict, non error-prone architecture around your RecyclerViews. It helps your AI agents to not consume tokens on reading logic again and again and can be written as a set of rules inside the main MD file or a skill. As a small bonus, it helps save a few tokens on writing UI and gives you much more then you can expect of any simillar solution. Basically, it maximises efficiency of the RecyclerView and its util classes with nearly zero cost.
 
 ## How to use
 
@@ -81,10 +85,10 @@ class DefaultDiffUtil<T : BaseUiModel>(uiModel: KClass<T>) : DiffUtil.ItemCallba
 4. Create a class that implements the **Instructor** interface. Annotate it with **Instruction** and pass your _UI
    Model_ class as the annotation argument. You can also annotate it with **BindViewHolder** _(see the corresponding
    section for details)_. Inside this class, create the functions that should run when a value changes.
-Use the **BindOn** annotation to tell Novalles which function to call when a given value changes — pass the value name
+   Use the **BindOn** annotation to tell Novalles which function to call when a given value changes — pass the value name
    as the first annotation argument. By default, a bound function is called in both the _bind_ and _payloads_ flows.
-If you want to tell them apart, add a **boolean argument** to the function: **true** means it was called from bind, **false** from payloads.
-If the name doesn't match a property of your UI Model, you'll get a warning during the build. **PrimaryTag** and **NonUIProperty** properties don't count, since they never produce payloads.
+   If you want to tell them apart, add a **boolean argument** to the function: **true** means it was called from bind, **false** from payloads.
+   If the name doesn't match a property of your UI Model, you'll get a warning during the build. **PrimaryTag** and **NonUIProperty** properties don't count, since they never produce payloads.
 
 ````kotlin
 @Instruction(PictureUIModel::class)
@@ -247,7 +251,7 @@ novallesAdapter.notifyItemRangeChanged(0, novallesAdapter.itemCount, Tags.SetNul
 ````
 ### Tips and notes
 
-* To get the most out of Novalles, animate your views inside the set functions in your viewHolder.
+* To get the most out of Novalles, animate your views inside the _set_ functions in your viewHolder. You can have a separate _bind_ functions to be applied without animation in the binding process.
 
 ````kotlin
 fun setImage(image: Int) {
@@ -257,8 +261,7 @@ fun setImage(image: Int) {
 
 * Don't create Novalles instances inside functions. Instead, create the UIModelHelper in your DiffUtil and
   the Inspector in your adapter.
-* Novalles doesn't use Android components directly, so it has no SDK restrictions. That may change in the future;
-  for now its interfaces use _Any_ instead of _ViewHolder_, which can make their usage a little less obvious.
+* Novalles doesn't use Android components directly, so it has no SDK restrictions, its interfaces use _Any_ instead of _ViewHolder_, which can make their usage a little less obvious.
 * With the catalogue, Novalles doesn't require any ProGuard rules and should work fine in release builds, as long as your UI Models and
   adapters do. If a model is missing from the catalogue, the reflection fallback looks classes up by name, which R8 can break.
 * Please report any issues you run into. Your feedback really helps.
